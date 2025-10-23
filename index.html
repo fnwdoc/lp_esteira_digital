@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FNW - Sistema de Maximização de LTV</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@0.292.0/dist/umd/lucide.min.js"></script>
+
+    <style>
+        :root {
+            --color-background: transparent;
+            --color-background-light: #1A2E2E; /* Dark Card Background */
+            --color-border: #4B5563; /* Darker border for cards */
+            --color-primary: #FBBF24; /* Amber 400 - Ouro */
+            --color-primary-glow: rgba(251, 191, 36, 0.2);
+            --color-text: #374151; /* Gray-700 for body */
+            --color-heading: #111827; /* Gray-900 for headings */
+            
+            --font-main: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-background) !important;
+            color: var(--color-text);
+            font-family: var(--font-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 120px 0;
+            overflow: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-main);
+            color: var(--color-heading);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.04em;
+        }
+        
+        .text-6xl { font-size: clamp(3.5rem, 6vw, 5rem); }
+        .text-5xl { font-size: clamp(2.8rem, 5vw, 4rem); }
+        .text-4xl { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+        .text-2xl { font-size: 1.5rem; }
+
+        h2 { margin-bottom: 60px; }
+        h3 { font-size: 1.8rem; font-weight: 700; }
+        
+        .btn {
+            display: inline-block;
+            background: var(--color-primary);
+            color: #000000;
+            padding: 18px 42px;
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: 2px solid var(--color-primary);
+            box-shadow: 0 10px 30px var(--color-primary-glow);
+        }
+        
+        .btn-secondary {
+             background: transparent;
+             color: var(--color-primary);
+             padding: 14px 32px;
+             font-size: 1rem;
+             text-align: center;
+             width: 100%; /* Garante que o botão ocupe o espaço */
+             border: 2px solid var(--color-primary); /* Adicionando borda para visibilidade */
+        }
+
+        .btn:hover, .btn-secondary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px var(--color-primary-glow);
+        }
+        
+        .card {
+            background-color: var(--color-background-light);
+            border: 1px solid var(--color-border);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        /* Estilos para texto dentro dos cards */
+        .card h3 {
+            color: #FFFFFF;
+        }
+        .card p {
+            color: #A8B2C0;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        footer p {
+             color: #6B7280; /* Gray-500 for footer */
+        }
+        footer {
+            border-color: #E5E7EB; /* Lighter border for light theme */
+        }
+        
+    </style>
+</head>
+<body> <div class="container">
+    
+        <header class="hero py-24 md:py-32 text-left">
+            <h1 class="fade-in text-6xl uppercase">
+                SEU PRODUTO DIGITAL ESTÁ DESCONECTADO DAS NECESSIDADES DO SEU CLIENTE?
+            </h1>
+            
+            <p class="text-2xl max-w-4xl mt-8 fade-in" style="transition-delay: 0.2s;">
+                Construa conosco sua <strong class="text-black">esteira inteligente</strong> e aumente a receita e a previsibilidade do seu negócio.
+            </p>
+            
+            <button onclick="abrirPopupQualificado('https://wa.me/5511911595028?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20sobre%20o%20Sistema%20de%20Maxmimiza%C3%A7%C3%A3o%20de%20LTV%20e%20quero%20agendar%20um%20Diagn%C3%B3stico%20de%20Esteira.')" class="btn mt-12 fade-in" style="transition-delay: 0.4s;">
+                <span>Agendar Diagnóstico de Previsibilidade</span>
+            </button>
+        </header>
+
+        <main>
+            
+            <section class="problem">
+                <h2 class="fade-in text-5xl text-left">Qual é o seu maior desafio hoje?</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 fade-in" style="transition-delay: 0.2s;">
+                    <div class="card">
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <i data-lucide="repeat" class="w-8 h-8 text-amber-400 mr-4"></i>
+                                <h3 class="text-xl">Receita Inconstante</h3>
+                            </div>
+                            <p>Você faz uma grande venda num mês e no outro... nada. Parece uma montanha-russa e você não tem a menor ideia de quanto vai faturar no próximo mês. Você vive "apagando incêndios".</p>
+                        </div>
+                        <button onclick="abrirPopupQualificado('https://wa.me/5511911595028?text=Ol%C3%A1!%20Meu%20cen%C3%A1rio%20%C3%A9%20a%20\'Esteira%20Inexistente\'.%20Quero%20agendar%20um%20diagn%C3%B3stico.')" class="btn btn-secondary mt-8">Quero resolver este cenário</button>
+                    </div>
+                    <div class="card">
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <i data-lucide="dollar-sign" class="w-8 h-8 text-amber-400 mr-4"></i>
+                                <h3 class="text-xl">Cliente de Uma Venda Só</h3>
+                            </div>
+                            <p>Você gasta uma fortuna para atrair um cliente, ele compra uma vez... e desaparece. Você não tem um sistema para fazê-lo comprar de novo, e sente que está deixando 90% do lucro na mesa.</p>
+                        </div>
+                         <button onclick="abrirPopupQualificado('https://wa.me/5511911595028?text=Ol%C3%A1!%20Meu%20cen%C3%A1rio%20%C3%A9%20a%20\'Esteira%20Labirinto\'.%20Quero%20agendar%C3%A3o%20um%20diagn%C3%B3stico.')" class="btn btn-secondary mt-8">Quero resolver este cenário</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-16 md:py-24 text-center">
+                <div class="fade-in" style="transition-delay: 0.2s;">
+                    <figure>
+                        <img src="https://d1yei2z3i6k35z.cloudfront.net/3119789/68fa90206333d_00-esterirafnw.png" alt="Esteira de Produtos FNW" class="mx-auto w-full md:max-w-3xl rounded-lg shadow-xl">
+                        <figcaption class="mt-6 text-lg text-gray-600 max-w-3xl mx-auto italic">
+                            "Sistema que organiza seus produtos numa sequência que faz clientes comprarem mais vezes, trazendo receita constante para seu negócio."
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="solution text-left">
+                <h2 class="fade-in text-5xl">A Oferta: A Jornada de Previsibilidade do Seu Cliente</h2>
+                
+                 <div class="card fade-in" style="transition-delay: 0.2s;">
+                    <p class="text-xl text-left mb-10">Nós não vendemos "produtos soltos". Nós instalamos o sistema de três pilares que transforma seus clientes em fãs que compram sempre.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start">
+                            <i data-lucide="map" class="w-7 h-7 text-amber-400 mr-4 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="text-lg font-bold">1. O Mapa do Tesouro (O Primeiro 'Sim')</h3>
+                                <p>Vamos criar o seu produto de entrada perfeito. Aquele 'sim' fácil e barato que transforma um curioso num cliente pagante e o prepara para a próxima compra.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start">
+                            <i data-lucide="cpu" class="w-7 h-7 text-amber-400 mr-4 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="text-lg font-bold">2. A Máquina de Próxima Venda</h3>
+                                <p>Vamos construir o sistema automático que oferece a coisa certa, na hora certa, para o seu cliente comprar de novo (e de novo), sem você precisar de se esforçar.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start">
+                            <i data-lucide="gem" class="w-7 h-7 text-amber-400 mr-4 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="text-lg font-bold">3. A Oferta Premium (O Grande Lucro)</h3>
+                                <p>Vamos formatar e vender a sua oferta de maior valor (sua mentoria, consultoria ou serviço premium). É aqui que você escala sua previsibilidade e compra a sua liberdade.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="guarantee text-left">
+                 <h2 class="fade-in text-5xl">A Nossa GARANTIA de Clareza</h2>
+                 
+                 <div class="card border-2 border-amber-400 fade-in max-w-4xl" style="transition-delay: 0.2s;">
+                    <p class="text-2xl font-bold text-left">Nós garantimos que vamos desenhar um caminho claro com pelo menos <span class="text-amber-400">2 novas formas de gerar receita</span> com seus clientes nos primeiros 60 dias.</p>
+                    
+                    <p class="mt-4 text-lg text-left">Se não o fizermos, fazemos os ajustes necessários e sem custo adicional até o fazer.</p>
+                 </div>
+            </section>
+
+
+            <section id="diagnostico" class="cta text-left">
+                <h2 class="fade-in text-5xl">Pronto para transformar seu portfólio desconectado em uma máquina de receita previsível?</h2>
+                
+                <p class="text-xl max-w-4xl mt-6 fade-in" style="transition-delay: 0.2s;">
+                    O primeiro passo é o nosso **Diagnóstico de Previsibilidade**. É uma sessão de trabalho, não de vendas, onde vamos construir o mapa do seu caminho de previsibilidade.
+                </p>
+                
+                <button onclick="abrirPopupQualificado('https://wa.me/5511911595028?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20sobre%20o%20Sistema%20de%20Maxmimiza%C3%A7%C3%A3o%20de%20LTV%20e%20quero%20agendar%20um%20Diagn%C3%B3stico%20de%20Esteira.')" class="btn mt-10 fade-in" style="transition-delay: 0.4s;">
+                     <span>Agendar Diagnóstico de Previsibilidade</span>
+                </button>
+            </section>
+            
+        </main>
+
+        <footer class="text-center py-8 border-t">
+            <p>&copy; 2025 FNW Consulting & Parceiros. Todos os direitos reservados.</p>
+        </footer>
+
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ativar ícones
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // Animação de Fade-in ao rolar a página
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+            
+            // Função de Popup do WhatsApp
+            window.abrirPopupQualificado = function(url) {
+                var largura = screen.width * 2 / 6; 
+                var altura = screen.height * 2 / 3;
+                var esquerda = screen.width - largura; 
+                var topo = screen.height / 2;
+                var parametros = "width=" + largura + ",height=" + altura + ",top=" + topo + ",left=" + esquerda;
+                window.open(url, "whatsappPopup", parametros);
+            }
+            
+            // LÓGICA DO TOGGLE REMOVIDA
+        });
+    </script>
+</body>
+</html>
